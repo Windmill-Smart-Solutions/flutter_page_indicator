@@ -3,11 +3,7 @@ import 'package:flutter/material.dart';
 import 'indicator.dart';
 import 'shape.dart';
 
-enum IndicatorAlign {
-  top,
-  center,
-  bottom,
-}
+enum IndicatorAlign { top, center, bottom }
 
 class PageIndicatorContainer extends StatefulWidget {
   final Widget child;
@@ -27,16 +23,16 @@ class PageIndicatorContainer extends StatefulWidget {
   final double indicatorSpace;
 
   const PageIndicatorContainer({
-    Key? key,
     required this.child,
     required this.length,
+    super.key,
     this.padding = const EdgeInsets.only(bottom: 10.0, top: 10.0),
     this.align = IndicatorAlign.bottom,
     this.indicatorColor = Colors.white,
     this.indicatorSelectorColor = Colors.grey,
     this.indicatorSpace = 8.0,
     this.shape = IndicatorShape.defaultCircle,
-  }) : super(key: key);
+  });
 
   @override
   PageContainerState createState() => PageContainerState();
@@ -51,7 +47,7 @@ class PageContainerState extends State<PageIndicatorContainer> {
       return widget.child;
     }
 
-    double height = widget.shape.height;
+    final height = widget.shape.height;
 
     final initPage = pageView.controller?.initialPage ?? 0;
 
@@ -69,7 +65,7 @@ class PageContainerState extends State<PageIndicatorContainer> {
       initialPage: initPage.toDouble(),
     );
 
-    var align = widget.align;
+    final align = widget.align;
 
     if (align == IndicatorAlign.bottom) {
       indicator = Positioned(
@@ -89,18 +85,15 @@ class PageContainerState extends State<PageIndicatorContainer> {
       );
     } else if (align == IndicatorAlign.center) {
       indicator = Center(
-        child: Container(
-          child: indicator,
-          height: height,
-        ),
+        child: SizedBox(height: height, child: indicator),
       );
     }
 
     return Stack(
       children: <Widget>[
         NotificationListener<ScrollNotification>(
-          child: pageView,
           onNotification: _onScroll,
+          child: pageView,
         ),
         indicator,
       ],
@@ -111,7 +104,7 @@ class PageContainerState extends State<PageIndicatorContainer> {
 
   bool _onScroll(ScrollNotification notification) {
     if (notification.metrics is PageMetrics) {
-      final PageMetrics metrics = notification.metrics as PageMetrics;
+      final metrics = notification.metrics as PageMetrics;
       currentPage = metrics.page;
       setState(() {});
     }
@@ -119,6 +112,6 @@ class PageContainerState extends State<PageIndicatorContainer> {
   }
 
   void forceRefreshState() {
-    this.setState(() {});
+    setState(() {});
   }
 }
