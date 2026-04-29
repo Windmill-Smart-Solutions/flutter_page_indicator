@@ -21,17 +21,17 @@ class PageIndicator extends StatefulWidget {
   final double initialPage;
 
   const PageIndicator({
-    Key? key,
-    this.color = Colors.white,
-    this.selectedColor = Colors.grey,
     required this.length,
     required this.currentPage,
+    super.key,
+    this.color = Colors.white,
+    this.selectedColor = Colors.grey,
     this.initialPage = 0,
     this.indicatorSpace = 5.0,
     this.indicatorShape = IndicatorShape.defaultCircle,
     this.align = IndicatorAlign.bottom,
     this.reverse = false,
-  }) : super(key: key);
+  });
 
   @override
   _PageIndicatorState createState() => _PageIndicatorState();
@@ -39,22 +39,12 @@ class PageIndicator extends StatefulWidget {
 
 class _PageIndicatorState extends State<PageIndicator> {
   @override
-  void initState() {
-    super.initState();
-  }
-
-  @override
-  void dispose() {
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
     CustomPainter? indicatorPainter;
 
-    IndicatorShape shape = widget.indicatorShape;
+    final shape = widget.indicatorShape;
 
-    bool reverse = widget.reverse;
+    final reverse = widget.reverse;
 
     final page = widget.currentPage;
 
@@ -92,11 +82,9 @@ class _PageIndicatorState extends State<PageIndicator> {
       child: RotatedBox(
         quarterTurns: reverse ? 2 : 0,
         child: CustomPaint(
-          child: Container(
-            height: shape.height,
-          ),
           size: Size.fromHeight(shape.height),
           painter: indicatorPainter,
+          child: SizedBox(height: shape.height),
         ),
       ),
     );
@@ -127,24 +115,24 @@ class OvalPainter extends CustomPainter {
     _selectedPaint = Paint();
     _selectedPaint.color = selectedColor;
 
-    this.size ??= Size(12, 12);
+    size ??= const Size(12, 12);
   }
   double get totalWidth => count * size!.width + padding * (count - 1);
 
   @override
   void paint(Canvas canvas, Size size) {
-    var height = this.size!.height;
-    var width = this.size!.width;
-    var centerWidth = size.width / 2;
-    var startX = centerWidth - totalWidth / 2;
+    final height = this.size!.height;
+    final width = this.size!.width;
+    final centerWidth = size.width / 2;
+    final startX = centerWidth - totalWidth / 2;
     for (var i = 0; i < count; i++) {
-      var x = startX + i * (width + padding);
-      var rect = Rect.fromLTWH(x, 0, width, height);
+      final x = startX + i * (width + padding);
+      final rect = Rect.fromLTWH(x, 0, width, height);
       canvas.drawOval(rect, _circlePaint);
     }
 
-    var selectedX = startX + page * (width + padding);
-    var rect = Rect.fromLTWH(selectedX, 0, width, height);
+    final selectedX = startX + page * (width + padding);
+    final rect = Rect.fromLTWH(selectedX, 0, width, height);
     canvas.drawOval(rect, _selectedPaint);
   }
 
@@ -178,29 +166,29 @@ class RRectPainter extends CustomPainter {
     _selectedPaint = Paint();
     _selectedPaint.color = selectedColor;
 
-    this.size ??= Size(12, 12);
+    size ??= const Size(12, 12);
   }
   double get totalWidth => count * size!.width + padding * (count - 1);
 
   @override
   void paint(Canvas canvas, Size size) {
-    var height = this.size!.height;
-    var width = this.size!.width;
-    var centerWidth = size.width / 2;
-    var startX = centerWidth - totalWidth / 2;
+    final height = this.size!.height;
+    final width = this.size!.width;
+    final centerWidth = size.width / 2;
+    final startX = centerWidth - totalWidth / 2;
     for (var i = 0; i < count; i++) {
-      var x = startX + i * (width + padding);
-      var rect = Rect.fromLTWH(x, 0, width, height);
-      var rrect = RRect.fromRectAndRadius(
+      final x = startX + i * (width + padding);
+      final rect = Rect.fromLTWH(x, 0, width, height);
+      final rrect = RRect.fromRectAndRadius(
         rect,
         Radius.elliptical(cornerSize!.width, cornerSize!.height),
       );
       canvas.drawRRect(rrect, _circlePaint);
     }
 
-    var selectedX = startX + page * (width + padding);
-    var rect = Rect.fromLTWH(selectedX, 0, width, height);
-    var rrect = RRect.fromRectAndRadius(
+    final selectedX = startX + page * (width + padding);
+    final rect = Rect.fromLTWH(selectedX, 0, width, height);
+    final rrect = RRect.fromRectAndRadius(
       rect,
       Radius.elliptical(cornerSize!.width, cornerSize!.height),
     );
@@ -240,14 +228,14 @@ class CirclePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    var centerWidth = size.width / 2;
-    var startX = centerWidth - totalWidth / 2;
+    final centerWidth = size.width / 2;
+    final startX = centerWidth - totalWidth / 2;
     for (var i = 0; i < count; i++) {
-      var x = startX + i * (radius * 2 + padding) + radius;
+      final x = startX + i * (radius * 2 + padding) + radius;
       canvas.drawCircle(Offset(x, radius), radius, _circlePaint);
     }
 
-    var selectedX = startX + page * (radius * 2 + padding) + radius;
+    final selectedX = startX + page * (radius * 2 + padding) + radius;
     canvas.drawCircle(Offset(selectedX, radius), radius, _selectedPaint);
   }
 

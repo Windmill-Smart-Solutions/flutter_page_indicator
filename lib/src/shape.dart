@@ -3,29 +3,21 @@ import 'package:flutter/widgets.dart';
 abstract class IndicatorShape {
   const IndicatorShape._();
 
-  static const defaultCircle = const CircleShape(12.0);
+  static const defaultCircle = CircleShape(12.0);
 
-  static const defaultRoundRectangle = const RoundRectangleShape();
+  static const defaultRoundRectangle = RoundRectangleShape();
 
-  static const defaultOval = const OvalShape();
+  static const defaultOval = OvalShape();
 
-  factory IndicatorShape.circle({double size = 12.0}) {
-    return CircleShape(size);
-  }
+  factory IndicatorShape.circle({double size = 12.0}) => CircleShape(size);
 
   factory IndicatorShape.roundRectangleShape({
     Size size = const Size(12.0, 12.0),
     Size cornerSize = const Size.square(3),
-  }) {
-    return RoundRectangleShape(
-      cornerSize: cornerSize,
-      size: size,
-    );
-  }
+  }) => RoundRectangleShape(cornerSize: cornerSize, size: size);
 
-  factory IndicatorShape.oval({Size size = const Size(12, 8)}) {
-    return OvalShape(size: size);
-  }
+  factory IndicatorShape.oval({Size size = const Size(12, 8)}) =>
+      OvalShape(size: size);
 
   double get height;
 
@@ -37,10 +29,10 @@ class CircleShape extends IndicatorShape {
   const CircleShape(this.size) : super._();
 
   @override
-  double get height => this.size;
+  double get height => size;
 
   @override
-  double get width => this.size;
+  double get width => size;
 }
 
 class RoundRectangleShape extends IndicatorShape {
@@ -53,21 +45,19 @@ class RoundRectangleShape extends IndicatorShape {
   }) : super._();
 
   @override
-  double get height => this.size.height;
+  double get height => size.height;
 
   @override
-  double get width => this.size.width;
+  double get width => size.width;
 }
 
 class OvalShape extends IndicatorShape {
   final Size size;
-  const OvalShape({
-    this.size = const Size(12, 4),
-  }) : super._();
+  const OvalShape({this.size = const Size(12, 4)}) : super._();
 
   @override
-  double get height => this.size.height;
+  double get height => size.height;
 
   @override
-  double get width => this.size.width;
+  double get width => size.width;
 }
